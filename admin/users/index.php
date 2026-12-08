@@ -124,15 +124,25 @@ admin_users_layout_start('Manajemen Pengguna', $admin);
                                                href="<?= e($baseUrl . '/admin/users/edit.php?id=' . (int) $user['id']) ?>">Edit</a>
                                             <?php if ((int) $user['id'] === $currentUserId): ?>
                                                 <span class="academic-status">Akun Anda</span>
-                                            <?php elseif ((int) $user['is_active'] === 1): ?>
+                                            <?php else: ?>
                                                 <form method="post" action="<?= e($baseUrl . '/admin/users/delete.php') ?>"
-                                                      onsubmit="return confirm('Nonaktifkan akun pengguna ini?');">
+                                                      onsubmit="return confirm('Hapus pengguna ini secara permanen? Tindakan ini tidak dapat dibatalkan.');">
                                                     <?= csrf_field() ?>
                                                     <input type="hidden" name="id" value="<?= e((string) $user['id']) ?>">
-                                                    <button class="academic-button is-danger" type="submit">Nonaktifkan</button>
+                                                    <input type="hidden" name="action" value="delete">
+                                                    <button class="academic-button is-danger" type="submit">Hapus Pengguna</button>
                                                 </form>
-                                            <?php else: ?>
-                                                <span class="academic-status">Sudah nonaktif</span>
+                                                <?php if ((int) $user['is_active'] === 1): ?>
+                                                    <form method="post" action="<?= e($baseUrl . '/admin/users/delete.php') ?>"
+                                                          onsubmit="return confirm('Nonaktifkan akun pengguna ini? Data dan riwayat tetap dipertahankan.');">
+                                                        <?= csrf_field() ?>
+                                                        <input type="hidden" name="id" value="<?= e((string) $user['id']) ?>">
+                                                        <input type="hidden" name="action" value="deactivate">
+                                                        <button class="academic-button is-secondary" type="submit">Nonaktifkan</button>
+                                                    </form>
+                                                <?php else: ?>
+                                                    <span class="academic-status">Sudah nonaktif</span>
+                                                <?php endif; ?>
                                             <?php endif; ?>
                                         </div>
                                     </td>
