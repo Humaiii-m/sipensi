@@ -29,6 +29,7 @@ SET time_zone = "+00:00";
 
 CREATE TABLE `calon_siswa` (
   `id` bigint(20) UNSIGNED NOT NULL,
+  `pendaftar_id` bigint(20) UNSIGNED DEFAULT NULL,
   `nisn` varchar(20) DEFAULT NULL,
   `nik` varchar(20) DEFAULT NULL,
   `nama_lengkap` varchar(120) NOT NULL,
@@ -371,6 +372,7 @@ INSERT INTO `users` (`id`, `role_id`, `pendaftar_id`, `name`, `email`, `password
 --
 ALTER TABLE `calon_siswa`
   ADD PRIMARY KEY (`id`),
+  ADD KEY `pendaftar_id` (`pendaftar_id`),
   ADD UNIQUE KEY `nisn` (`nisn`),
   ADD UNIQUE KEY `nik` (`nik`);
 
@@ -559,6 +561,11 @@ ALTER TABLE `dokumen_pendaftaran`
 --
 ALTER TABLE `gelombang`
   ADD CONSTRAINT `gelombang_ibfk_1` FOREIGN KEY (`tahun_ajaran_id`) REFERENCES `tahun_ajaran` (`id`);
+
+-- Constraints for table `calon_siswa`
+--
+ALTER TABLE `calon_siswa`
+  ADD CONSTRAINT `calon_siswa_ibfk_1` FOREIGN KEY (`pendaftar_id`) REFERENCES `pendaftar` (`id`) ON DELETE RESTRICT;
 
 --
 -- Constraints for table `pendaftaran`

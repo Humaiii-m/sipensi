@@ -645,6 +645,11 @@ a.admin-nav-item:hover,
     padding: 2rem clamp(1.25rem, 3.2vw, 3.25rem) 1.25rem;
 }
 
+body.committee-dashboard .admin-main.panitia-verification-main {
+    width: 100%;
+    max-width: none;
+}
+
 .admin-topbar {
     display: flex;
     min-height: 3.5rem;
@@ -1028,6 +1033,7 @@ a.admin-nav-item:hover,
     .admin-footer {
         flex-wrap: wrap;
     }
+
 }
 
 .committee-stat-grid {
@@ -1050,6 +1056,306 @@ a.admin-nav-item:hover,
 
 .committee-status-summary {
     margin-top: 1.75rem;
+}
+
+.academic-section-heading {
+    align-items: center;
+}
+
+.academic-panel {
+    width: min(100%, 48rem);
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border: 1px solid #e3ebf2;
+    border-radius: .95rem;
+    background: #fff;
+    box-shadow: 0 .35rem 1.2rem rgb(16 42 67 / 3%);
+}
+
+.academic-panel-heading {
+    margin-bottom: 1.5rem;
+}
+
+.academic-panel-heading h2 {
+    margin: 0;
+    color: #173a56;
+    font-size: 1.25rem;
+}
+
+.academic-panel-heading > p:last-child {
+    margin: .55rem 0 0;
+    color: #71879b;
+    font-size: .86rem;
+    line-height: 1.6;
+}
+
+.academic-form {
+    display: grid;
+    gap: 1.2rem;
+}
+
+.academic-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.academic-help {
+    color: #71879b;
+    font-size: .75rem;
+}
+
+.academic-checkbox {
+    display: inline-flex;
+    width: fit-content;
+    align-items: center;
+    gap: .6rem;
+    color: #425c72;
+    font-size: .86rem;
+    font-weight: 650;
+}
+
+.academic-checkbox input {
+    width: 1rem;
+    height: 1rem;
+    accent-color: #1769aa;
+}
+
+.academic-form-actions,
+.academic-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .55rem;
+}
+
+.academic-form-actions {
+    padding-top: .2rem;
+}
+
+.academic-actions form {
+    margin: 0;
+}
+
+.academic-button {
+    display: inline-flex;
+    min-height: 2.45rem;
+    padding: .6rem .85rem;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #102a43;
+    border-radius: .55rem;
+    background: #102a43;
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+    font-size: .78rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.academic-select {
+    width: 100%;
+    min-height: 3.15rem;
+    padding: .8rem .95rem;
+    border: 1px solid #d5e0e9;
+    border-radius: .65rem;
+    background: #fff;
+    color: #102a43;
+    font: inherit;
+    font-size: .92rem;
+}
+
+.academic-select:focus {
+    border-color: #3486c9;
+    outline: none;
+    box-shadow: 0 0 0 3px rgb(52 134 201 / 15%);
+}
+
+.academic-button:disabled {
+    cursor: not-allowed;
+    opacity: .55;
+}
+
+.academic-button:hover,
+.academic-button:focus-visible {
+    border-color: #1769aa;
+    background: #1769aa;
+}
+
+.academic-button:focus-visible,
+.academic-back-link:focus-visible {
+    outline: 2px solid #3486c9;
+    outline-offset: 2px;
+}
+
+.academic-button.is-secondary {
+    border-color: #d5e0e9;
+    background: #fff;
+    color: #425c72;
+}
+
+.academic-button.is-secondary:hover,
+.academic-button.is-secondary:focus-visible {
+    border-color: #9dc7e8;
+    background: #f3f8fc;
+    color: #1769aa;
+}
+
+.academic-button.is-danger {
+    border-color: #f0c5c5;
+    background: #fff;
+    color: #a63a36;
+}
+
+.academic-button.is-danger:hover,
+.academic-button.is-danger:focus-visible {
+    border-color: #a63a36;
+    background: #fff0ef;
+}
+
+.academic-back-link {
+    color: #1769aa;
+    font-size: .8rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.academic-back-link:hover {
+    color: #102a43;
+    text-decoration: underline;
+}
+
+.academic-alert {
+    margin-bottom: 1rem;
+    padding: .85rem 1rem;
+    border: 1px solid;
+    border-radius: .7rem;
+    font-size: .85rem;
+    line-height: 1.5;
+}
+
+.academic-alert.is-success {
+    border-color: #b7dfca;
+    background: #f2fbf6;
+    color: #236342;
+}
+
+.academic-alert.is-error {
+    border-color: #f0c5c5;
+    background: #fff7f7;
+    color: #8e3030;
+}
+
+.committee-table.academic-table {
+    min-width: 760px;
+}
+
+.committee-table.academic-table td {
+    font-size: .8rem;
+}
+
+.academic-year-name {
+    color: #173a56 !important;
+    font-weight: 750;
+}
+
+.academic-status {
+    display: inline-flex;
+    min-height: 1.65rem;
+    padding: .25rem .55rem;
+    align-items: center;
+    border-radius: 999px;
+    background: #eef3f7;
+    color: #526b81;
+    font-size: .68rem;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+.academic-status.is-active {
+    background: #e8f7ef;
+    color: #26734d;
+}
+
+.academic-empty {
+    padding: 2rem 1rem !important;
+    color: #71879b !important;
+    text-align: center;
+}
+
+.jalur-description {
+    width: 100%;
+    min-height: 8rem;
+    padding: .8rem .95rem;
+    border: 1px solid #d5e0e9;
+    border-radius: .65rem;
+    background: #fff;
+    color: #102a43;
+    font: inherit;
+    font-size: .92rem;
+    line-height: 1.55;
+    resize: vertical;
+}
+
+.jalur-description:focus {
+    border-color: #3486c9;
+    outline: none;
+    box-shadow: 0 0 0 3px rgb(52 134 201 / 15%);
+}
+
+.jalur-description-cell {
+    min-width: 14rem;
+    max-width: 32rem;
+    white-space: pre-line;
+}
+
+.jenis-dokumen-description-input {
+    width: 100%;
+    min-height: 8rem;
+    padding: .8rem .95rem;
+    border: 1px solid #d5e0e9;
+    border-radius: .65rem;
+    background: #fff;
+    color: #102a43;
+    font: inherit;
+    font-size: .92rem;
+    line-height: 1.55;
+    resize: vertical;
+}
+
+.jenis-dokumen-description-input:focus {
+    border-color: #3486c9;
+    outline: none;
+    box-shadow: 0 0 0 3px rgb(52 134 201 / 15%);
+}
+
+.committee-table.jenis-dokumen-table {
+    min-width: 1000px;
+}
+
+.jenis-dokumen-description {
+    min-width: 14rem;
+    max-width: 30rem;
+    white-space: pre-line;
+}
+
+.academic-user-filter {
+    margin-bottom: 1.25rem;
+}
+
+.committee-table.academic-table.admin-users-table {
+    min-width: 900px;
+}
+
+.admin-user-linked-profile {
+    margin: 0;
+    padding: .8rem .95rem;
+    border: 1px solid #d5e0e9;
+    border-radius: .65rem;
+    background: #f8fafc;
+    color: #425c72;
+    font-size: .9rem;
 }
 
 .committee-table-wrap {
@@ -1203,6 +1509,55 @@ a.admin-nav-item:hover,
     box-shadow: 0 .35rem 1.2rem rgb(16 42 67 / 3%);
 }
 
+.registrant-profile-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 1rem;
+}
+
+.academic-panel.registrant-profile-panel {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+}
+
+.registrant-profile-panel .academic-panel-heading {
+    margin-bottom: 1.2rem;
+}
+
+.registrant-profile-panel .academic-panel-heading h3 {
+    margin: 0;
+    color: #173a56;
+    font-size: 1.15rem;
+}
+
+.registrant-profile-panel .academic-panel-heading > p:last-child {
+    margin-top: .5rem;
+}
+
+.registrant-profile-input {
+    width: 100%;
+    min-height: 3.15rem;
+    padding: .8rem .95rem;
+    border: 1px solid #d5e0e9;
+    border-radius: .65rem;
+    background: #fff;
+    color: #102a43;
+    font: inherit;
+    font-size: .92rem;
+}
+
+.registrant-profile-input:focus {
+    border-color: #3486c9;
+    outline: none;
+    box-shadow: 0 0 0 3px rgb(52 134 201 / 15%);
+}
+
+.registrant-profile-page .admin-section-heading {
+    margin-bottom: 1.25rem;
+}
+
 .registrant-section-heading {
     margin-bottom: 1rem;
 }
@@ -1307,6 +1662,591 @@ a.admin-nav-item:hover,
     padding: 2rem 1.25rem;
 }
 
+.registrant-biodata-details {
+    display: grid;
+    margin: 0 0 1.5rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.registrant-biodata-details > div {
+    min-width: 0;
+    padding-bottom: .75rem;
+    border-bottom: 1px solid #e8eef3;
+}
+
+.registrant-biodata-details > .registrant-detail-wide {
+    grid-column: 1 / -1;
+}
+
+.registrant-detail-heading {
+    margin: 1.5rem 0 .85rem;
+    color: #173a56;
+    font-size: .95rem;
+}
+
+.registrant-history-empty {
+    color: #71879b;
+    font-size: .85rem;
+}
+
+.registrant-status-history {
+    display: grid;
+    margin: 0 0 1.5rem;
+    padding: 0;
+    gap: .75rem;
+    list-style: none;
+}
+
+.registrant-status-history li {
+    padding: .85rem 1rem;
+    border: 1px solid #e3ebf2;
+    border-radius: .7rem;
+    background: #f8fafc;
+}
+
+.registrant-status-history li > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .4rem 1rem;
+}
+
+.registrant-status-history strong {
+    color: #173a56;
+    font-size: .83rem;
+}
+
+.registrant-status-history span,
+.registrant-status-history p {
+    color: #71879b;
+    font-size: .75rem;
+}
+
+.registrant-status-history p {
+    margin: .55rem 0 0;
+    white-space: pre-line;
+}
+
+.panitia-filter-form {
+    margin-bottom: 1.35rem;
+    padding: 1rem;
+    border: 1px solid #e3ebf2;
+    border-radius: .85rem;
+    background: #fff;
+}
+
+.panitia-list-filters {
+    grid-template-columns: minmax(15rem, 1.5fr) repeat(2, minmax(11rem, 1fr));
+}
+
+.panitia-report-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.panitia-primary-cell,
+.panitia-secondary-cell {
+    display: block;
+}
+
+.panitia-primary-cell {
+    color: #173a56;
+}
+
+.panitia-secondary-cell {
+    margin-top: .2rem;
+    color: #8294a4;
+    font-size: .7rem;
+}
+
+.panitia-pagination {
+    display: flex;
+    margin-top: 1rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    color: #71879b;
+    font-size: .78rem;
+}
+
+.panitia-verification-content {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    margin-inline: auto;
+}
+
+.panitia-verification-content .committee-table-wrap {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    -webkit-overflow-scrolling: touch;
+}
+
+.panitia-detail-panel {
+    width: 100%;
+    max-width: none;
+    margin-bottom: 1.25rem;
+    box-sizing: border-box;
+}
+
+.panitia-note-panel {
+    overflow-wrap: anywhere;
+}
+
+.panitia-current-note {
+    margin: 0;
+    color: #425c72;
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+
+.panitia-detail-heading {
+    margin: 0 0 1rem;
+    color: #173a56;
+    font-size: 1rem;
+}
+
+.panitia-document-panel {
+    width: 100%;
+    max-width: none;
+    padding: clamp(1rem, 2.5vw, 1.5rem);
+    box-sizing: border-box;
+}
+
+.panitia-document-hint {
+    margin: -.35rem 0 1rem;
+    color: #71879b;
+    font-size: .82rem;
+    line-height: 1.5;
+}
+
+.committee-table.panitia-document-table {
+    min-width: 1180px;
+    table-layout: fixed;
+}
+
+.panitia-document-type-column {
+    width: 14%;
+}
+
+.panitia-document-file-column {
+    width: 23%;
+}
+
+.panitia-document-upload-column {
+    width: 12%;
+}
+
+.panitia-document-status-column {
+    width: 9%;
+}
+
+.panitia-document-note-column {
+    width: 18%;
+}
+
+.panitia-document-review-column {
+    width: 24%;
+}
+
+.panitia-document-table td {
+    vertical-align: top;
+}
+
+.panitia-document-table a {
+    color: #1769aa;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+.panitia-document-review-form {
+    display: grid;
+    width: 100%;
+    min-width: 0;
+    gap: .55rem;
+}
+
+.panitia-document-control-label {
+    color: #526b81;
+    font-size: .74rem;
+    font-weight: 700;
+}
+
+.panitia-document-review-form .academic-select {
+    width: 100%;
+    min-width: 0;
+    min-height: 2.8rem;
+    padding: .6rem .7rem;
+    font-size: .82rem;
+}
+
+.panitia-document-note {
+    width: 100%;
+    min-width: 0;
+    min-height: 7rem;
+    padding: .65rem .7rem;
+    border: 1px solid #d5e0e9;
+    border-radius: .55rem;
+    color: #102a43;
+    font: inherit;
+    font-size: .82rem;
+    line-height: 1.45;
+    resize: vertical;
+}
+
+.panitia-document-review-form .academic-button {
+    width: 100%;
+    min-height: 2.7rem;
+    padding: .6rem .75rem;
+    white-space: normal;
+}
+
+.panitia-requirements-alert {
+    margin: 1rem 0 0;
+}
+
+.panitia-status-action-form {
+    width: min(100%, 38rem);
+    margin: 0 0 1rem;
+}
+
+.panitia-status-action-form:last-child {
+    margin-bottom: 0;
+}
+
+.panitia-report-heading {
+    margin-bottom: 1.2rem;
+}
+
+@media (max-width: 760px) {
+    .panitia-verification-content .admin-section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .panitia-document-review-form {
+        min-width: 0;
+    }
+
+    .panitia-document-review-form .academic-select,
+    .panitia-document-review-form .academic-button {
+        width: 100%;
+    }
+}
+
+.panitia-report-caption {
+    margin: .5rem 0 1rem;
+    color: #71879b;
+    font-size: .78rem;
+    line-height: 1.5;
+}
+
+.panitia-report-stat-grid {
+    margin-bottom: 1.5rem;
+}
+
+.panitia-report-stat-grid .admin-stat-card {
+    min-width: 0;
+}
+
+.panitia-report-summary-grid {
+    display: grid;
+    margin-bottom: 1.5rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.panitia-summary-panel {
+    width: 100%;
+    max-width: none;
+    padding: 1.25rem;
+}
+
+.committee-table.panitia-summary-table {
+    min-width: 360px;
+}
+
+.panitia-report-data .admin-section-heading {
+    margin-bottom: .8rem;
+}
+
+.panitia-report-data .admin-section-heading h3 {
+    margin: 0 0 .25rem;
+    color: #173a56;
+    font-size: 1rem;
+}
+
+@media (max-width: 900px) {
+    .panitia-list-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .panitia-report-summary-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 560px) {
+    .panitia-list-filters,
+    .panitia-report-filters {
+        grid-template-columns: 1fr;
+    }
+
+    .panitia-pagination {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .panitia-report-stat-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media print {
+    body.admin-dashboard.committee-dashboard {
+        display: block;
+        min-width: 0;
+        background: #fff;
+    }
+
+    .committee-dashboard .admin-sidebar,
+    .committee-dashboard .admin-topbar,
+    .committee-dashboard .admin-footer,
+    .panitia-no-print {
+        display: none !important;
+    }
+
+    .committee-dashboard .admin-main {
+        width: 100%;
+        min-height: 0;
+        padding: 0;
+    }
+
+    .panitia-report {
+        padding: 0;
+    }
+
+    .panitia-report .committee-table-wrap {
+        overflow: visible;
+        border: 0;
+        box-shadow: none;
+    }
+
+    .panitia-report .committee-table {
+        min-width: 0;
+        font-size: 8pt;
+    }
+
+    .panitia-report .committee-table th,
+    .panitia-report .committee-table td {
+        padding: .35rem;
+        color: #102a43;
+        font-size: 8pt;
+    }
+
+    .panitia-report .admin-stat-card,
+    .panitia-report .academic-panel {
+        break-inside: avoid;
+        box-shadow: none;
+    }
+
+    .panitia-report-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @page {
+        size: landscape;
+        margin: 12mm;
+    }
+}
+
+.registrant-document-registration-list,
+.registrant-status-list {
+    display: grid;
+    gap: 1rem;
+}
+
+.registrant-document-card,
+.registrant-status-card {
+    min-width: 0;
+}
+
+.registrant-document-registration-details {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.committee-table.registrant-document-table {
+    min-width: 900px;
+}
+
+.registrant-document-table td {
+    vertical-align: top;
+}
+
+.registrant-document-name {
+    display: block;
+    color: #173a56;
+}
+
+.registrant-document-file {
+    color: #1769aa;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+.registrant-document-table .academic-status.is-invalid {
+    background: #fff0ef;
+    color: #a63a36;
+}
+
+.registrant-document-table-wrap {
+    margin-top: 1rem;
+}
+
+.registrant-document-card-actions {
+    margin-top: 1rem;
+}
+
+.registrant-document-form-panel {
+    width: min(100%, 48rem);
+}
+
+.registrant-document-input {
+    width: 100%;
+    min-height: 3.15rem;
+    padding: .65rem .75rem;
+    border: 1px solid #d5e0e9;
+    border-radius: .65rem;
+    background: #fff;
+    color: #425c72;
+    font: inherit;
+    font-size: .9rem;
+}
+
+.registrant-document-input:focus {
+    border-color: #3486c9;
+    outline: none;
+    box-shadow: 0 0 0 3px rgb(52 134 201 / 15%);
+}
+
+.registrant-status-card {
+    padding: clamp(1.1rem, 2.5vw, 1.5rem);
+    border: 1px solid #e3ebf2;
+    border-radius: .95rem;
+    background: #fff;
+    box-shadow: 0 .35rem 1.2rem rgb(16 42 67 / 3%);
+}
+
+.registrant-status-details {
+    margin-top: 1rem;
+}
+
+.registrant-status-note {
+    border-color: #cfe4f5;
+    background: #f3f8fc;
+    color: #425c72;
+    white-space: pre-line;
+}
+
+.registrant-status-documents {
+    display: grid;
+    margin: 0 0 1.5rem;
+    padding: 0;
+    gap: .65rem;
+    list-style: none;
+}
+
+.registrant-status-documents li {
+    padding: .8rem .95rem;
+    border: 1px solid #e3ebf2;
+    border-radius: .7rem;
+    background: #f8fafc;
+}
+
+.registrant-status-documents li > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .35rem .8rem;
+}
+
+.registrant-status-documents strong {
+    color: #173a56;
+    font-size: .82rem;
+}
+
+.registrant-status-documents span,
+.registrant-status-documents p {
+    color: #71879b;
+    font-size: .75rem;
+}
+
+.registrant-status-documents p {
+    margin: .45rem 0 0;
+    white-space: pre-line;
+}
+
+@media (max-width: 900px) {
+    .registrant-document-registration-details {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 560px) {
+    .registrant-document-registration-details,
+    .registrant-status-details {
+        grid-template-columns: 1fr;
+    }
+
+    .registrant-document-card .registrant-child-heading,
+    .registrant-status-card .registrant-child-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+.pendaftaran-detail-panel {
+    width: min(100%, 58rem);
+}
+
+.registrant-biodata-details dt {
+    margin-bottom: .3rem;
+    color: #8294a4;
+    font-size: .72rem;
+}
+
+.registrant-biodata-details dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+    color: #173a56;
+    font-size: .88rem;
+    font-weight: 650;
+    white-space: pre-line;
+}
+
+.registrant-biodata-textarea {
+    width: 100%;
+    min-height: 7rem;
+    padding: .8rem .95rem;
+    border: 1px solid #d5e0e9;
+    border-radius: .65rem;
+    background: #fff;
+    color: #102a43;
+    font: inherit;
+    font-size: .92rem;
+    line-height: 1.55;
+    resize: vertical;
+}
+
+.registrant-biodata-textarea:focus {
+    border-color: #3486c9;
+    outline: none;
+    box-shadow: 0 0 0 3px rgb(52 134 201 / 15%);
+}
+
 .registrant-start-button {
     min-height: 2.7rem;
     margin-top: 1rem;
@@ -1336,16 +2276,38 @@ a.admin-nav-item:hover,
         grid-template-columns: 1fr;
         gap: .8rem;
     }
+
+    .registrant-profile-grid {
+        grid-template-columns: 1fr;
+    }
 }
 
 @media (max-width: 520px) {
     .registrant-stat-grid,
-    .registrant-child-details {
+    .registrant-child-details,
+    .registrant-biodata-details {
         grid-template-columns: 1fr;
     }
 
     .registrant-child-heading {
         align-items: flex-start;
         flex-direction: column;
+    }
+}
+
+@media (max-width: 520px) {
+    .academic-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .academic-section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .academic-back-link {
+        max-width: 45%;
+        font-size: .72rem;
+        text-align: right;
     }
 }

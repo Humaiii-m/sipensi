@@ -40,7 +40,7 @@ if ($profile === null) {
 
 $statisticsStatement = $mysqli->prepare(
     "SELECT
-        COUNT(DISTINCT calon_siswa_id) AS total_children,
+        (SELECT COUNT(*) FROM calon_siswa cs WHERE cs.pendaftar_id = ?) AS total_children,
         COUNT(*) AS total_registrations,
         COUNT(CASE WHEN status = 'draft' THEN 1 END) AS draft,
         COUNT(CASE WHEN status = 'submitted' THEN 1 END) AS waiting_verification,
@@ -49,7 +49,7 @@ $statisticsStatement = $mysqli->prepare(
      FROM pendaftaran
      WHERE pendaftar_id = ?"
 );
-$statisticsStatement->bind_param('i', $pendaftarId);
+$statisticsStatement->bind_param('ii', $pendaftarId, $pendaftarId);
 $statisticsStatement->execute();
 $statistics = $statisticsStatement->get_result()->fetch_assoc();
 $statisticsStatement->close();
@@ -68,6 +68,7 @@ $childrenStatement = $mysqli->prepare(
      INNER JOIN tahun_ajaran ta ON ta.id = g.tahun_ajaran_id
      INNER JOIN jalur_pendaftaran jp ON jp.id = p.jalur_id
      WHERE p.pendaftar_id = ?
+       AND cs.pendaftar_id = ?
        AND NOT EXISTS (
            SELECT 1
            FROM pendaftaran newer
@@ -80,7 +81,7 @@ $childrenStatement = $mysqli->prepare(
        )
      ORDER BY p.created_at DESC, p.id DESC'
 );
-$childrenStatement->bind_param('i', $pendaftarId);
+$childrenStatement->bind_param('ii', $pendaftarId, $pendaftarId);
 $childrenStatement->execute();
 $children = $childrenStatement->get_result()->fetch_all(MYSQLI_ASSOC);
 $childrenStatement->close();
@@ -139,82 +140,9 @@ $statisticLabels = [
 $formatNumber = static fn (int $number): string => number_format($number, 0, ',', '.');
 $formatDate = static fn (string $date): string => date('d/m/Y', strtotime($date));
 $baseUrl = rtrim(BASE_URL, '/');
+require_once __DIR__ . '/../includes/pendaftar_layout.php';
+pendaftar_layout_start('Dashboard', $profile, 'dashboard');
 ?>
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#102a43">
-    <title>Dashboard Pendaftar | <?= e(APP_NAME) ?></title>
-    <link rel="stylesheet" href="<?= e($baseUrl . '/assets/css/style.css') ?>">
-</head>
-<body class="admin-dashboard registrant-dashboard">
-    <aside class="admin-sidebar">
-        <a class="admin-brand" href="<?= e($baseUrl . '/pendaftar/dashboard.php') ?>">
-            <span class="admin-brand-mark" aria-hidden="true"><span></span></span>
-            <span>SIPENSI</span>
-        </a>
-
-        <div class="admin-profile">
-            <span class="admin-avatar" aria-hidden="true"><?= e(strtoupper(substr($profile['nama_lengkap'], 0, 1))) ?></span>
-            <span class="admin-profile-copy">
-                <strong><?= e($profile['nama_lengkap']) ?></strong>
-                <span>Orang tua/wali</span>
-            </span>
-        </div>
-
-        <nav class="admin-navigation" aria-label="Navigasi pendaftar">
-            <p class="admin-nav-heading">MENU UTAMA</p>
-            <a class="admin-nav-item is-current" href="<?= e($baseUrl . '/pendaftar/dashboard.php') ?>" aria-current="page">
-                <span class="admin-nav-symbol" aria-hidden="true">⌂</span>
-                <span>Dashboard</span>
-            </a>
-
-            <p class="admin-nav-heading admin-nav-heading-spaced">AKUN PENDAFTARAN</p>
-            <span class="admin-nav-item is-unavailable" aria-disabled="true">
-                <span class="admin-nav-symbol" aria-hidden="true">◎</span>
-                <span>Biodata Anak</span>
-                <span class="admin-nav-status">Belum tersedia</span>
-            </span>
-            <span class="admin-nav-item is-unavailable" aria-disabled="true">
-                <span class="admin-nav-symbol" aria-hidden="true">▦</span>
-                <span>Pendaftaran</span>
-                <span class="admin-nav-status">Belum tersedia</span>
-            </span>
-            <span class="admin-nav-item is-unavailable" aria-disabled="true">
-                <span class="admin-nav-symbol" aria-hidden="true">▤</span>
-                <span>Dokumen Persyaratan</span>
-                <span class="admin-nav-status">Belum tersedia</span>
-            </span>
-            <span class="admin-nav-item is-unavailable" aria-disabled="true">
-                <span class="admin-nav-symbol" aria-hidden="true">◷</span>
-                <span>Status Pendaftaran</span>
-                <span class="admin-nav-status">Belum tersedia</span>
-            </span>
-        </nav>
-
-        <form class="admin-logout-form" method="post" action="<?= e($baseUrl . '/logout.php') ?>">
-            <?= csrf_field() ?>
-            <button class="admin-logout-button" type="submit">
-                <span aria-hidden="true">↪</span>
-                <span>Keluar</span>
-            </button>
-        </form>
-    </aside>
-
-    <main class="admin-main">
-        <header class="admin-topbar">
-            <div>
-                <p class="admin-kicker">AREA PENDAFTAR</p>
-                <h1>Dashboard</h1>
-            </div>
-            <div class="admin-topbar-account">
-                <span class="admin-status-dot" aria-hidden="true"></span>
-                <span><?= e($profile['nama_lengkap']) ?></span>
-            </div>
-        </header>
-
         <section class="admin-welcome" aria-labelledby="welcome-title">
             <div>
                 <p class="admin-welcome-label">Portal Orang Tua/Wali</p>
@@ -230,6 +158,9 @@ $baseUrl = rtrim(BASE_URL, '/');
                     <p class="admin-kicker">INFORMASI AKUN</p>
                     <h2 id="account-title">Data orang tua/wali</h2>
                 </div>
+                <a class="academic-button is-secondary" href="<?= e($baseUrl . '/pendaftar/profil.php') ?>">
+                    Profil Saya
+                </a>
             </div>
             <div class="registrant-account-grid">
                 <div>
@@ -311,13 +242,14 @@ $baseUrl = rtrim(BASE_URL, '/');
                     <p class="admin-kicker">DATA TERKAIT AKUN ANDA</p>
                     <h2 id="children-title">Anak dan status pendaftaran</h2>
                 </div>
+                <a class="academic-button" href="<?= e($baseUrl . '/pendaftar/anak/index.php') ?>">Kelola Biodata Anak</a>
             </div>
 
             <?php if ($children === []): ?>
                 <div class="committee-empty-state registrant-empty-state" role="status">
                     <span class="committee-empty-icon" aria-hidden="true">◎</span>
-                    <h3>Belum ada anak atau pendaftaran</h3>
-                    <p>Data anak akan tampil di sini setelah pendaftaran dibuat.</p>
+                    <h3>Belum ada pendaftaran</h3>
+                    <p>Tambahkan biodata anak untuk mempersiapkan pendaftaran.</p>
                     <button class="registrant-start-button" type="button" disabled aria-disabled="true">
                         Pendaftaran belum tersedia
                     </button>
@@ -365,11 +297,5 @@ $baseUrl = rtrim(BASE_URL, '/');
                 </div>
             <?php endif; ?>
         </section>
-
-        <footer class="admin-footer">
-            <span>© <?= date('Y') ?> SIPENSI</span>
-            <span>Portal Pendaftar</span>
-        </footer>
-    </main>
-</body>
-</html>
+<?php
+pendaftar_layout_end();

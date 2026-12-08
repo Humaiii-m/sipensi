@@ -12,9 +12,10 @@ Kolom di bawah mencantumkan nama, tipe, dan nullability/default sesuai dump. `NO
 
 ### 1. `calon_siswa`
 
-Data calon siswa yang terkait dengan pendaftaran.
+Data biodata calon siswa yang dimiliki oleh profil pendaftar.
 
 - `id` — `BIGINT(20) UNSIGNED`, `NOT NULL`, primary key, auto-increment.
+- `pendaftar_id` — `BIGINT(20) UNSIGNED`, nullable untuk kompatibilitas data lama; biodata baru dari aplikasi wajib dihubungkan ke pemiliknya.
 - `nisn` — `VARCHAR(20)`, nullable, unique.
 - `nik` — `VARCHAR(20)`, nullable, unique.
 - `nama_lengkap` — `VARCHAR(120)`, `NOT NULL`.
@@ -29,7 +30,8 @@ Data calon siswa yang terkait dengan pendaftaran.
 - `created_at` — `TIMESTAMP NOT NULL DEFAULT current_timestamp()`.
 - `updated_at` — `TIMESTAMP NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()`.
 
-Belum ada foreign key yang didefinisikan pada tabel ini. `pendaftaran.calon_siswa_id` merujuk ke tabel ini.
+Foreign key: `pendaftar_id` → `pendaftar.id` (`ON DELETE RESTRICT`). `pendaftaran.calon_siswa_id` juga merujuk ke tabel ini.
+Untuk database yang sudah dibuat dari dump lama, gunakan `migrations/2026_12_05_000001_add_calon_siswa_pendaftar_id.sql`; jangan jalankan migrasi itu setelah memuat dump yang sudah diperbarui.
 
 ### 2. `dokumen_pendaftaran`
 
@@ -193,6 +195,7 @@ Foreign key: `role_id` → `roles.id`; `pendaftar_id` → `pendaftar.id` (`ON DE
 - Satu `role` dapat dimiliki banyak `users`; setiap `users` wajib merujuk tepat satu role.
 - `users.pendaftar_id` bersifat opsional dan unik: akun pendaftar dapat terhubung ke profil pada `pendaftar`; akun admin/panitia pada seed tidak memiliki profil tersebut.
 - `pendaftar` dapat menjadi pendaftar pada beberapa baris `pendaftaran`; setiap pendaftaran menunjuk satu profil pendaftar dan satu `calon_siswa`.
+- Satu `pendaftar` dapat memiliki beberapa biodata `calon_siswa` melalui `calon_siswa.pendaftar_id`; data lama dengan pemilik `NULL` tidak boleh ditampilkan atau diubah oleh akun Pendaftar.
 - Setiap `pendaftaran` menunjuk satu `gelombang` dan satu `jalur_pendaftaran`. Kombinasi calon siswa dan gelombang tidak boleh berulang.
 - `gelombang` termasuk dalam satu `tahun_ajaran`; nama gelombang unik dalam tahun ajaran tersebut.
 - `dokumen_pendaftaran` dan `riwayat_status` adalah anak dari `pendaftaran`; keduanya dihapus berantai jika pendaftaran dihapus.
@@ -243,6 +246,7 @@ Rincian seed:
 - Gunakan `users` untuk akun autentikasi/role, dan `pendaftar` untuk profil orang tua/wali. Jangan menganggap satu baris pada kedua tabel ini sebagai entitas yang sama.
 - Akun panitia/admin tidak memiliki `pendaftar_id` pada seed; perlakukan kolom itu sebagai nullable.
 - Hubungkan pendaftaran ke siswa melalui `calon_siswa_id`, bukan dengan menganggap `pendaftar` sebagai calon siswa.
+- Setiap biodata calon siswa yang dibuat dari aplikasi harus menyimpan `pendaftar_id` dari akun Pendaftar yang tervalidasi. Kolom tersebut nullable hanya agar migrasi tidak mengarang pemilik untuk data lama.
 - Gunakan nilai enum yang persis seperti definisi SQL untuk status pendaftaran, status verifikasi dokumen, jenis kelamin, dan hubungan dengan siswa.
 - Hormati unique constraint: email akun, profil pendaftar per akun, NISN/NIK, nomor pendaftaran, satu calon siswa per gelombang, satu jenis dokumen per pendaftaran, dan nama pada tabel yang menetapkannya unik.
 - Perhatikan tindakan foreign key saat menghapus data: penghapusan pendaftaran menghapus dokumen dan riwayatnya; penghapusan user verifier/aktor mengosongkan referensi terkait; penghapusan role atau permission menghapus relasi pada `role_permissions`.

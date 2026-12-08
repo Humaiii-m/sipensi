@@ -1,0 +1,2 @@
+/uploads/dokumen/*
+!/uploads/dokumen/.htaccess

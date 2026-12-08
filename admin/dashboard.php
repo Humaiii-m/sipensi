@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../includes/rbac.php';
-require_once __DIR__ . '/../includes/csrf.php';
+require_once __DIR__ . '/../includes/admin_layout.php';
 
 require_role('admin');
 
@@ -77,87 +77,8 @@ $waveStatement->close();
 
 $formatNumber = static fn (int $number): string => number_format($number, 0, ',', '.');
 $formatDate = static fn (string $date): string => date('d/m/Y', strtotime($date));
-$baseUrl = rtrim(BASE_URL, '/');
+admin_layout_start('Dashboard', $admin, 'dashboard');
 ?>
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#102a43">
-    <title>Dashboard Admin | <?= e(APP_NAME) ?></title>
-    <link rel="stylesheet" href="<?= e($baseUrl . '/assets/css/style.css') ?>">
-</head>
-<body class="admin-dashboard">
-    <aside class="admin-sidebar">
-        <a class="admin-brand" href="<?= e($baseUrl . '/admin/dashboard.php') ?>">
-            <span class="admin-brand-mark" aria-hidden="true"><span></span></span>
-            <span>SIPENSI</span>
-        </a>
-
-        <div class="admin-profile">
-            <span class="admin-avatar" aria-hidden="true"><?= e(strtoupper(substr((string) $admin['name'], 0, 1))) ?></span>
-            <span class="admin-profile-copy">
-                <strong><?= e($admin['name']) ?></strong>
-                <span>Administrator</span>
-            </span>
-        </div>
-
-        <nav class="admin-navigation" aria-label="Navigasi admin">
-            <p class="admin-nav-heading">MENU UTAMA</p>
-            <a class="admin-nav-item is-current" href="<?= e($baseUrl . '/admin/dashboard.php') ?>" aria-current="page">
-                <span class="admin-nav-symbol" aria-hidden="true">⌂</span>
-                <span>Dashboard</span>
-            </a>
-
-            <p class="admin-nav-heading admin-nav-heading-spaced">MANAJEMEN</p>
-            <span class="admin-nav-item is-unavailable" aria-disabled="true">
-                <span class="admin-nav-symbol" aria-hidden="true">◎</span>
-                <span>Manajemen Pengguna</span>
-                <span class="admin-nav-status">Belum tersedia</span>
-            </span>
-            <span class="admin-nav-item is-unavailable" aria-disabled="true">
-                <span class="admin-nav-symbol" aria-hidden="true">▦</span>
-                <span>Tahun Ajaran</span>
-                <span class="admin-nav-status">Belum tersedia</span>
-            </span>
-            <span class="admin-nav-item is-unavailable" aria-disabled="true">
-                <span class="admin-nav-symbol" aria-hidden="true">◷</span>
-                <span>Gelombang Pendaftaran</span>
-                <span class="admin-nav-status">Belum tersedia</span>
-            </span>
-            <span class="admin-nav-item is-unavailable" aria-disabled="true">
-                <span class="admin-nav-symbol" aria-hidden="true">⇢</span>
-                <span>Jalur Pendaftaran</span>
-                <span class="admin-nav-status">Belum tersedia</span>
-            </span>
-            <span class="admin-nav-item is-unavailable" aria-disabled="true">
-                <span class="admin-nav-symbol" aria-hidden="true">▤</span>
-                <span>Jenis Dokumen</span>
-                <span class="admin-nav-status">Belum tersedia</span>
-            </span>
-        </nav>
-
-        <form class="admin-logout-form" method="post" action="<?= e($baseUrl . '/logout.php') ?>">
-            <?= csrf_field() ?>
-            <button class="admin-logout-button" type="submit">
-                <span aria-hidden="true">↪</span>
-                <span>Keluar</span>
-            </button>
-        </form>
-    </aside>
-
-    <main class="admin-main">
-        <header class="admin-topbar">
-            <div>
-                <p class="admin-kicker">AREA ADMINISTRATOR</p>
-                <h1>Dashboard</h1>
-            </div>
-            <div class="admin-topbar-account">
-                <span class="admin-status-dot" aria-hidden="true"></span>
-                <span><?= e($admin['name']) ?></span>
-            </div>
-        </header>
 
         <section class="admin-welcome" aria-labelledby="welcome-title">
             <div>
@@ -262,10 +183,4 @@ $baseUrl = rtrim(BASE_URL, '/');
             </div>
         </section>
 
-        <footer class="admin-footer">
-            <span>© <?= date('Y') ?> SIPENSI</span>
-            <span>Panel Administrator</span>
-        </footer>
-    </main>
-</body>
-</html>
+<?php admin_layout_end(); ?>
